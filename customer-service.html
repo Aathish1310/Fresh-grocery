@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Service - Order Entry - Fresh Grocers</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<style>
+    /* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f7f7;
+    color: #333;
+}
+
+/* Header */
+header {
+    background-color: #003366;
+    padding: 20px;
+}
+
+header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo img {
+    height: 50px;
+}
+
+header ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+header ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+header ul li a.active {
+    text-decoration: underline;
+}
+
+/* Hero Section */
+.hero-service {
+    background: url('images/fresh-grocers-cover.jpg') no-repeat center center/cover;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.hero-service::after {
+    content: '';
+    background: rgba(0, 51, 102, 0.5);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.hero-content-service {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content-service h1 {
+    font-size: 3rem;
+}
+
+.hero-content-service p {
+    font-size: 1.5rem;
+}
+
+/* Order Entry Form */
+.order-entry-section {
+    padding: 40px 20px;
+    background-color: #fff;
+}
+
+.order-entry-container {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.order-entry-container h2 {
+    color: #003366;
+    margin-bottom: 20px;
+}
+
+/* Input Fields */
+#order-form label {
+    font-size: 1.2rem;
+    color: #003366;
+    display: block;
+    margin: 10px 0 5px;
+}
+
+#order-form input, 
+#order-form select, 
+#order-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 2px solid #003366;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+#order-form textarea {
+    height: 100px;
+    resize: none;
+}
+
+/* Submit Button */
+.submit-btn {
+    background-color: #003366;
+    color: white;
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.submit-btn:hover {
+    background-color: #002244;
+}
+
+/* Confirmation Message */
+.confirmation-message {
+    display: none;
+    background-color: #e7f7e7;
+    padding: 20px;
+    border: 2px solid #003366;
+    border-radius: 5px;
+    color: #003366;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #003366;
+    color: white;
+    margin-top: 40px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .order-entry-container {
+        max-width: 90%;
+    }
+
+    .hero-service h1 {
+        font-size: 2rem;
+    }
+
+    .hero-service p {
+        font-size: 1.2rem;
+    }
+}
+
+</style>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="images/logo.png" alt="Fresh Grocers">
+            </div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalog.html">Catalog</a></li>
+                <li><a href="order-tracking.html">Track Order</a></li>
+                <li><a href="customer-service.html" class="active">Customer Service</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-service">
+        <div class="hero-content-service">
+            <h1>Order Entry</h1>
+            <p>Manually enter customer orders and send confirmations.</p>
+        </div>
+    </section>
+
+    <!-- Order Entry Form -->
+    <section class="order-entry-section">
+        <div class="order-entry-container">
+            <h2>Enter Customer Order</h2>
+
+            <!-- Customer Information Form -->
+            <form id="order-form">
+                <label for="customer-name">Customer Name:</label>
+                <input type="text" id="customer-name" placeholder="Enter customer name" required>
+
+                <label for="customer-phone">Customer Phone Number:</label>
+                <input type="tel" id="customer-phone" placeholder="Enter customer phone number" required>
+
+                <label for="order-details">Order Details:</label>
+                <textarea id="order-details" placeholder="Enter details of the items ordered" required></textarea>
+
+                <label for="delivery-address">Delivery Address:</label>
+                <input type="text" id="delivery-address" placeholder="Enter delivery address" required>
+
+                <!-- Payment Method -->
+                <label for="payment-method">Payment Method:</label>
+                <select id="payment-method" required>
+                    <option value="cash">Cash</option>
+                    <option value="card">Card</option>
+                    <option value="online">Online Payment</option>
+                </select>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn">Submit Order</button>
+            </form>
+
+            <!-- Confirmation Message -->
+            <div id="confirmation-message" class="confirmation-message">
+                <h3>Order Confirmation Sent!</h3>
+                <p>Order details have been successfully entered and confirmation has been sent to the customer.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Fresh Grocers | Contact us: info@freshgrocers.lk</p>
+    </footer>
+
+    <!-- JavaScript for Form Handling -->
+    <script>
+        const orderForm = document.getElementById('order-form');
+        const confirmationMessage = document.getElementById('confirmation-message');
+
+        orderForm.addEventListener('submit', function (event) {
+            event.preventDefault(); // Prevent form from submitting
+
+            // Show confirmation message
+            confirmationMessage.style.display = 'block';
+
+            // Hide form
+            orderForm.style.display = 'none';
+
+            // You can add more functionality to send order details via SMS or email if needed.
+        });
+    </script>
+
+</body>
+</html>

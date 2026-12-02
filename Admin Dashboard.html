@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Admin Dashboard - Fresh Grocers</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            background-color: #f4f4f4;
+            transition: background 0.3s;
+        }
+        .dark-mode {
+            background-color: #1a1a1a;
+            color: white;
+        }
+        .sidebar {
+            width: 250px;
+            background: #003366;
+            color: white;
+            padding: 20px;
+            min-height: 100vh;
+            transition: background 0.3s;
+        }
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar ul li {
+            padding: 10px;
+            margin: 5px 0;
+        }
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            transition: background 0.3s;
+        }
+        .sidebar ul li a.active, .sidebar ul li a:hover {
+            background: #00509E;
+            border-radius: 5px;
+        }
+        .main-content {
+            flex: 1;
+            padding: 20px;
+        }
+        header {
+            background: #003366;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .dashboard-cards {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            flex: 1;
+            margin: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        .highlight {
+            background: #003366;
+            color: white;
+        }
+        .charts {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .chart-container {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            flex: 1;
+            margin: 10px;
+            text-align: center;
+        }
+        .dark-mode .card, .dark-mode .chart-container {
+            background: #2a2a2a;
+            color: white;
+        }
+        .toggle-button {
+            background: white;
+            color: #003366;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .toggle-button:hover {
+            background: #ddd;
+        }
+        .dark-mode .toggle-button {
+            background: #555;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Admin Panel</h2>
+        <ul>
+            <li><a href="#" class="active">Dashboard</a></li>
+            <li><a href="#">Manage Users</a></li>
+            <li><a href="#">Orders</a></li>
+            <li><a href="#">Sales Reports</a></li>
+            <li><a href="#">Analytics</a></li>
+            <li><a href="#">Settings</a></li>
+            <li><a href="#">Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <h1>Admin Dashboard</h1>
+            <button class="toggle-button" onclick="toggleDarkMode()">Toggle Dark Mode</button>
+        </header>
+
+        <section class="dashboard-cards">
+            <div class="card highlight">
+                <h3>Revenue (₹)</h3>
+                <p id="revenue">₹4,25,000</p>
+            </div>
+            <div class="card">
+                <h3>Total Users</h3>
+                <p id="users">15,432</p>
+            </div>
+            <div class="card">
+                <h3>Orders Today</h3>
+                <p id="orders">923</p>
+            </div>
+            <div class="card">
+                <h3>Pending Deliveries</h3>
+                <p>120</p>
+            </div>
+        </section>
+
+        <section class="charts">
+            <div class="chart-container">
+                <h3>Sales Performance</h3>
+                <canvas id="salesChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Revenue Analysis</h3>
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function toggleDarkMode() {
+            document.body.classList.toggle("dark-mode");
+        }
+
+        function updateStats() {
+            document.getElementById("revenue").textContent = "₹" + (Math.floor(Math.random() * 100000) + 400000);
+            document.getElementById("users").textContent = Math.floor(Math.random() * 5000) + 15000;
+            document.getElementById("orders").textContent = Math.floor(Math.random() * 500) + 900;
+        }
+        setInterval(updateStats, 5000);
+
+        const salesCtx = document.getElementById('salesChart').getContext('2d');
+        new Chart(salesCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Sales (₹)',
+                    data: [50000, 70000, 65000, 85000, 90000, 120000],
+                    borderColor: '#003366',
+                    borderWidth: 2
+                }]
+            }
+        });
+
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(revenueCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                datasets: [{
+                    label: 'Weekly Revenue (₹)',
+                    data: [100000, 120000, 110000, 95000],
+                    backgroundColor: '#00509E'
+                }]
+            }
+        });
+    </script>
+</body>
+</html>

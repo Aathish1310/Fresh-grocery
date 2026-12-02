@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Fresh Grocers</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<style>
+    /* Reset default margin, padding, and box-sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f7f7;
+    color: #333;
+}
+
+/* Header Section */
+header {
+    background-color: #003366;
+    padding: 20px;
+}
+
+header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo img {
+    height: 50px;
+}
+
+header ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+header ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+header ul li a.active {
+    text-decoration: underline;
+}
+
+/* Hero Section */
+.hero-checkout {
+    background: url('images/fresh-grocers-cover.jpg') no-repeat center center/cover;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.hero-checkout::after {
+    content: '';
+    background: rgba(0, 51, 102, 0.5);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.hero-content-checkout {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content-checkout h1 {
+    font-size: 3rem;
+}
+
+.hero-content-checkout p {
+    font-size: 1.5rem;
+}
+
+/* Checkout Section */
+.checkout-section {
+    padding: 40px 20px;
+    background-color: #fff;
+}
+
+.checkout-container {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.checkout-form {
+    width: 60%;
+}
+
+.checkout-form h2 {
+    color: #003366;
+    margin-bottom: 20px;
+}
+
+.checkout-form label {
+    display: block;
+    margin: 10px 0 5px;
+}
+
+.checkout-form input,
+.checkout-form select,
+.checkout-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #003366;
+    border-radius: 5px;
+}
+
+.order-summary {
+    width: 35%;
+    background-color: #f1f1f1;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.order-summary h2 {
+    color: #003366;
+    margin-bottom: 15px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.summary-item.total {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.confirm-order-btn {
+    background-color: #003366;
+    color: white;
+    padding: 15px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    font-size: 1rem;
+    border-radius: 5px;
+}
+
+.confirm-order-btn:hover {
+    background-color: #00509e;
+}
+
+/* Order Confirmation */
+#order-confirmation {
+    text-align: center;
+    padding: 50px 20px;
+    display: none;
+}
+
+#order-confirmation h2 {
+    color: #003366;
+    font-size: 2rem;
+}
+
+.return-home {
+    display: inline-block;
+    background-color: #003366;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .checkout-container {
+        flex-direction: column;
+    }
+
+    .checkout-form,
+    .order-summary {
+        width: 100%;
+    }
+}
+
+</style>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="images/logo.png" alt="Fresh Grocers">
+            </div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalog.html">Catalog</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="checkout.html" class="active">Checkout</a></li>
+                <li><a href="order-tracking.html" class="active">Track Order</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Cover Image -->
+    <section class="hero-checkout">
+        <div class="hero-content-checkout">
+            <h1>Secure Checkout</h1>
+            <p>Review and confirm your order</p>
+        </div>
+    </section>
+
+    <!-- Checkout Form Section -->
+    <section class="checkout-section">
+        <div class="checkout-container">
+            
+            <!-- Billing & Shipping Details -->
+            <div class="checkout-form">
+                <h2>Billing & Shipping Information</h2>
+                <form>
+                    <label for="full-name">Full Name:</label>
+                    <input type="text" id="full-name" placeholder="John Doe" required>
+
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" placeholder="john@example.com" required>
+
+                    <label for="phone">Phone Number:</label>
+                    <input type="tel" id="phone" placeholder="+94 71 234 5678" required>
+
+                    <label for="address">Delivery Address:</label>
+                    <textarea id="address" placeholder="123, Colombo, Sri Lanka" required></textarea>
+
+                    <label for="payment-method">Payment Method:</label>
+                    <select id="payment-method">
+                        <option value="cash">Cash on Delivery</option>
+                        <option value="card">Credit/Debit Card</option>
+                        <option value="online">Online Payment</option>
+                    </select>
+                </form>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="order-summary">
+                <h2>Order Summary</h2>
+                <div class="summary-item">
+                    <p>Fresh Apples (1kg)</p>
+                    <p>Rs. 350</p>
+                </div>
+                <div class="summary-item">
+                    <p>Organic Milk (1L)</p>
+                    <p>Rs. 180</p>
+                </div>
+                <div class="summary-item">
+                    <p>Fresh Carrots (500g)</p>
+                    <p>Rs. 150</p>
+                </div>
+                <hr>
+                <div class="summary-item total">
+                    <p><strong>Total</strong></p>
+                    <p><strong>Rs. 680</strong></p>
+                </div>
+                <button class="confirm-order-btn" onclick="confirmOrder()">Place Order</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Order Confirmation Message -->
+    <div id="order-confirmation" class="hidden">
+        <h2>Thank You for Your Order!</h2>
+        <p>Your order has been successfully placed. You will receive a confirmation email shortly.</p>
+        <p>Estimated Delivery Time: <strong>45 minutes</strong></p>
+        <a href="index.html" class="return-home">Return to Home</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Fresh Grocers | Contact us: info@freshgrocers.lk</p>
+    </footer>
+
+    <!-- JavaScript for Order Confirmation -->
+    <script>
+        function confirmOrder() {
+            document.querySelector(".checkout-section").style.display = "none";
+            document.getElementById("order-confirmation").classList.remove("hidden");
+        }
+    </script>
+
+</body>
+</html>

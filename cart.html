@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Fresh Grocers</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="images/logo.png" alt="Fresh Grocers">
+            </div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalog.html">Catalog</a></li>
+                <li><a href="cart.html" class="active">Cart</a></li>
+                <li><a href="checkout.html" class="active">Checkout</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html">Register</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <style>
+        /* Reset default margin, padding, and box-sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f7f7;
+    color: #333;
+}
+
+/* Header Section */
+header {
+    background-color: #003366;
+    padding: 20px;
+}
+
+header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo img {
+    height: 50px;
+}
+
+header ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+header ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+header ul li a.active {
+    text-decoration: underline;
+}
+
+/* Hero Section for Cart with Cover Image */
+.hero-cart {
+    background: url('images/fresh-grocers-cover.jpg') no-repeat center center/cover;
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    color: white;
+    position: relative;
+}
+
+.hero-cart::after {
+    content: '';
+    background: rgba(0, 51, 102, 0.5);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.hero-content-cart {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content-cart h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.hero-content-cart p {
+    font-size: 1.5rem;
+}
+
+/* Cart Section */
+.cart-section {
+    padding: 40px 20px;
+    background-color: #fff;
+}
+
+.cart-container {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.cart-items {
+    width: 70%;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding: 20px 0;
+}
+
+.cart-item-image {
+    width: 100px;
+    height: auto;
+    border-radius: 8px;
+}
+
+.cart-item-info {
+    width: 60%;
+}
+
+.cart-item-info h3 {
+    font-size: 1.2rem;
+    color: #003366;
+}
+
+.cart-item-info p {
+    font-size: 1rem;
+    color: #666;
+}
+
+.cart-item-price {
+    font-size: 1.2rem;
+    color: #003366;
+}
+
+.cart-item-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.quantity-input {
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: 1px solid #003366;
+    font-size: 1rem;
+}
+
+.remove-item {
+    background-color: #ff4d4d;
+    color: white;
+    padding: 5px 15px;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.remove-item:hover {
+    background-color: #ff1a1a;
+}
+
+/* Cart Summary */
+.cart-summary {
+    width: 25%;
+    background-color: #f1f1f1;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.cart-summary h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.checkout-button {
+    background-color: #003366;
+    color: white;
+    padding: 15px 25px;
+    font-size: 1.2rem;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    width: 100%;
+}
+
+.checkout-button:hover {
+    background-color: #00509e;
+}
+
+/* Footer Section */
+footer {
+    background-color: #003366;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+footer .social-media {
+    margin-top: 20px;
+}
+
+footer .social-media a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 1.2rem;
+}
+
+footer .social-media a:hover {
+    text-decoration: underline;
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+    .cart-container {
+        flex-direction: column;
+    }
+
+    .cart-items {
+        width: 100%;
+    }
+
+    .cart-summary {
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .checkout-button {
+        font-size: 1rem;
+    }
+}
+
+    </style>
+
+    <!-- Hero Section for Cart with Cover Image -->
+    <section class="hero-cart">
+        <div class="hero-content-cart">
+            <h1>Your Shopping Cart</h1>
+            <p>Review your items before completing your purchase</p>
+        </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+        <div class="cart-container">
+            <!-- Cart Item List -->
+            <div class="cart-items">
+                <div class="cart-item">
+                    <img src="images/apples.jpg" alt="Fresh Apples" class="cart-item-image">
+                    <div class="cart-item-info">
+                        <h3>Fresh Apples</h3>
+                        <p>Crisp and juicy apples for your daily snack.</p>
+                        <p class="cart-item-price">Rs. 350</p>
+                    </div>
+                    <div class="cart-item-actions">
+                        <input type="number" value="1" class="quantity-input">
+                        <button class="remove-item">Remove</button>
+                    </div>
+                </div>
+                <div class="cart-item">
+                    <img src="images/vegetable2.jpg" alt="Fresh Carrots" class="cart-item-image">
+                    <div class="cart-item-info">
+                        <h3>Fresh Carrots</h3>
+                        <p>Rich in vitamins and perfect for soups or salads.</p>
+                        <p class="cart-item-price">Rs. 150</p>
+                    </div>
+                    <div class="cart-item-actions">
+                        <input type="number" value="1" class="quantity-input">
+                        <button class="remove-item">Remove</button>
+                    </div>
+                </div>
+                <div class="cart-item">
+                    <img src="images/milk.jpg" alt="Organic Milk" class="cart-item-image">
+                    <div class="cart-item-info">
+                        <h3>Organic Milk</h3>
+                        <p>Fresh, organic milk sourced from local farms.</p>
+                        <p class="cart-item-price">Rs. 180</p>
+                    </div>
+                    <div class="cart-item-actions">
+                        <input type="number" value="1" class="quantity-input">
+                        <button class="remove-item">Remove</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Summary -->
+            <div class="cart-summary">
+                <h2>Cart Summary</h2>
+                <div class="summary-item">
+                    <p>Total Items:</p>
+                    <p>3</p>
+                </div>
+                <div class="summary-item">
+                    <p>Total Price:</p>
+                    <p>Rs. 680</p>
+                </div>
+                <button class="checkout-button">Proceed to Checkout</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2025 Fresh Grocers | Contact us: info@freshgrocers.lk</p>
+        <div class="social-media">
+            <a href="#">Facebook</a> | <a href="#">Instagram</a> | <a href="#">Twitter</a>
+        </div>
+    </footer>
+
+</body>
+</html>

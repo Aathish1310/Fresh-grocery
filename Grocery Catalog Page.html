@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery Catalog - Fresh Grocers</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="images/logo.png" alt="Fresh Grocers">
+            </div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Browse Categories.html" class="active">Browse Categories</a></li>
+                <li><a href="cart.html" class="active">Cart</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html">Register</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <style>
+        /* Reset default margin, padding, and box-sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f7f7;
+    color: #333;
+}
+
+/* Header Section */
+header {
+    background-color: #003366;
+    padding: 20px;
+}
+
+header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo img {
+    height: 50px;
+}
+
+header ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+header ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+header ul li a.active {
+    text-decoration: underline;
+}
+
+/* Hero Section for Grocery Catalog with Cover Image */
+.hero-catalog {
+    background: url('images/fresh-grocers-cover.jpg') no-repeat center center/cover;
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    color: white;
+    position: relative;
+}
+
+.hero-catalog::after {
+    content: '';
+    background: rgba(0, 51, 102, 0.5);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.hero-content-catalog {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content-catalog h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.hero-content-catalog p {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+}
+
+/* Catalog Filter and Search Section */
+.catalog-search-section {
+    padding: 20px;
+    background-color: #f1f1f1;
+}
+
+.catalog-search-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.search-box {
+    padding: 10px;
+    width: 60%;
+    border-radius: 5px;
+    border: 1px solid #003366;
+    font-size: 1rem;
+}
+
+.category-filter {
+    padding: 10px;
+    width: 30%;
+    border-radius: 5px;
+    border: 1px solid #003366;
+}
+
+/* Product Display Section */
+.product-display-section {
+    padding: 40px 20px;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.product-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+
+.product-image {
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.product-name {
+    font-size: 1.2rem;
+    margin-top: 15px;
+}
+
+.product-description {
+    font-size: 1rem;
+    color: #666;
+    margin: 10px 0;
+}
+
+.product-price {
+    font-size: 1.5rem;
+    color: #003366;
+    margin: 10px 0;
+}
+
+.add-to-cart {
+    background-color: #003366;
+    color: white;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.add-to-cart:hover {
+    background-color: #00509e;
+}
+
+/* Footer Section */
+footer {
+    background-color: #003366;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+footer .social-media {
+    margin-top: 20px;
+}
+
+footer .social-media a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 1.2rem;
+}
+
+footer .social-media a:hover {
+    text-decoration: underline;
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+    .hero-content-catalog h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-content-catalog p {
+        font-size: 1.2rem;
+    }
+
+    .catalog-search-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .product-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .add-to-cart {
+        font-size: 0.9rem;
+    }
+}
+
+    </style>
+
+    <!-- Hero Section for Grocery Catalog with Cover Image -->
+    <section class="hero-catalog">
+        <div class="hero-content-catalog">
+            <h1>Fresh Groceries Delivered to Your Door</h1>
+            <p>Explore our wide range of fresh produce, snacks, dairy, and more!</p>
+        </div>
+    </section>
+
+    <!-- Catalog Filter and Search Section -->
+    <section class="catalog-search-section">
+        <div class="catalog-search-container">
+            <input type="text" placeholder="Search for products..." class="search-box">
+            <select class="category-filter">
+                <option value="all">All Categories</option>
+                <option value="fruits">Fruits</option>
+                <option value="vegetables">Vegetables</option>
+                <option value="dairy">Dairy</option>
+                <option value="snacks">Snacks</option>
+            </select>
+        </div>
+    </section>
+
+    <!-- Product Display Section -->
+    <section class="product-display-section">
+        <div class="product-container">
+            <!-- Sample Product 1 -->
+            <div class="product-card">
+                <img src="images/apples.jpg" alt="Fresh Apples" class="product-image">
+                <h3 class="product-name">Fresh Apples</h3>
+                <p class="product-description">Crisp and juicy apples for your daily snack.</p>
+                <p class="product-price">Rs. 350</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <!-- Sample Product 2 -->
+            <div class="product-card">
+                <img src="images/vegetable2.jpg" alt="Fresh Carrots" class="product-image">
+                <h3 class="product-name">Fresh Carrots</h3>
+                <p class="product-description">Rich in vitamins and perfect for soups or salads.</p>
+                <p class="product-price">Rs. 150</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <!-- Sample Product 3 -->
+            <div class="product-card">
+                <img src="images/milk.jpg" alt="Organic Milk" class="product-image">
+                <h3 class="product-name">Organic Milk</h3>
+                <p class="product-description">Fresh, organic milk sourced from local farms.</p>
+                <p class="product-price">Rs. 180</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <!-- Sample Product 4 -->
+            <div class="product-card">
+                <img src="images/cheese.jpg" alt="Cheddar Cheese" class="product-image">
+                <h3 class="product-name">Cheddar Cheese</h3>
+                <p class="product-description">Smooth, creamy cheddar for your sandwiches and more!</p>
+                <p class="product-price">Rs. 450</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <!-- Sample Product 5 -->
+            <div class="product-card">
+                <img src="images/fruit2.jpg" alt="Bananas" class="product-image">
+                <h3 class="product-name">Bananas</h3>
+                <p class="product-description">Perfect for smoothies or as a quick snack.</p>
+                <p class="product-price">Rs. 200</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <!-- Sample Product 6 -->
+            <div class="product-card">
+                <img src="images/chocolate.jpg" alt="Dark Chocolate" class="product-image">
+                <h3 class="product-name">Dark Chocolate</h3>
+                <p class="product-description">Indulge in the rich taste of premium dark chocolate.</p>
+                <p class="product-price">Rs. 550</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2025 Fresh Grocers | Contact us: info@freshgrocers.lk</p>
+        <div class="social-media">
+            <a href="#">Facebook</a> | <a href="#">Instagram</a> | <a href="#">Twitter</a>
+        </div>
+    </footer>
+
+</body>
+</html>
